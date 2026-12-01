@@ -745,7 +745,7 @@
       <h1>Inteligência de Carreira</h1>
       <p>Acesse seu pipeline privado de vagas protegido por RLS no Supabase.</p>
 
-      <div class="auth-tabs">
+      <div id="authTabs" class="auth-tabs">
         <button type="button" id="tabLogin" class="auth-tab active">Entrar</button>
         <button type="button" id="tabSignup" class="auth-tab">Criar Conta</button>
       </div>
@@ -762,6 +762,19 @@
           <input id="authPassword" type="password" minlength="6" placeholder="Mínimo 6 caracteres" required autocomplete="current-password" />
         </div>
         <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-full">Entrar no CareerOS</button>
+        <button type="button" id="forgotPasswordBtn" class="btn btn-ghost btn-full" style="margin-top:8px;">Esqueci minha senha</button>
+      </form>
+
+      <form id="recoveryForm" class="hidden">
+        <div class="field">
+          <label for="newPassword">Nova senha</label>
+          <input id="newPassword" type="password" minlength="6" placeholder="Mínimo 6 caracteres" required autocomplete="new-password" />
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirmar nova senha</label>
+          <input id="confirmPassword" type="password" minlength="6" placeholder="Repita a nova senha" required autocomplete="new-password" />
+        </div>
+        <button type="submit" id="recoverySubmitBtn" class="btn btn-primary btn-full">Salvar nova senha</button>
       </form>
     </div>
   </section>
@@ -1117,9 +1130,15 @@
     const authView = document.getElementById('authView');
     const appView = document.getElementById('appView');
     const authAlert = document.getElementById('authAlert');
+    const authTabs = document.getElementById('authTabs');
+    const authForm = document.getElementById('authForm');
+    const recoveryForm = document.getElementById('recoveryForm');
     const tabLogin = document.getElementById('tabLogin');
     const tabSignup = document.getElementById('tabSignup');
     const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+    const recoverySubmitBtn = document.getElementById('recoverySubmitBtn');
+    let isRecoveryMode = window.location.hash.includes('type=recovery');
 
     function setAuthAlert(msg, type = 'error') {
       authAlert.textContent = msg;
@@ -1131,11 +1150,30 @@
       authAlert.textContent = '';
     }
 
+    function showRecoveryMode() {
+      isRecoveryMode = true;
+      appView.classList.add('hidden');
+      authView.classList.remove('hidden');
+      authTabs.classList.add('hidden');
+      authForm.classList.add('hidden');
+      recoveryForm.classList.remove('hidden');
+      setAuthAlert('Link de recuperação validado! Defina sua nova senha abaixo.', 'ok');
+    }
+
+    function exitRecoveryMode() {
+      isRecoveryMode = false;
+      authTabs.classList.remove('hidden');
+      authForm.classList.remove('hidden');
+      recoveryForm.classList.add('hidden');
+      clearAuthAlert();
+    }
+
     tabLogin.addEventListener('click', () => {
       authMode = 'login';
       tabLogin.classList.add('active');
       tabSignup.classList.remove('active');
       authSubmitBtn.textContent = 'Entrar no CareerOS';
+      forgotPasswordBtn.classList.remove('hidden');
       clearAuthAlert();
     });
 
@@ -1144,10 +1182,68 @@
       tabSignup.classList.add('active');
       tabLogin.classList.remove('active');
       authSubmitBtn.textContent = 'Criar conta no CareerOS';
+      forgotPasswordBtn.classList.add('hidden');
       clearAuthAlert();
     });
 
-    document.getElementById('authForm').addEventListener('submit', async (e) => {
+    forgotPasswordBtn.addEventListener('click', async () => {
+      clearAuthAlert();
+      const email = document.getElementById('authEmail').value.trim();
+      if (!email) {
+        setAuthAlert('Digite seu e-mail no campo acima antes de clicar em "Esqueci minha senha".');
+        document.getElementById('authEmail').focus();
+        return;
+      }
+
+      forgotPasswordBtn.disabled = true;
+      try {
+        const redirectTo = window.location.protocol.startsWith('http')
+          ? `${window.location.origin}${window.location.pathname}`
+          : 'https://hugodaflon.github.io/careeros-crm/';
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
+        if (error) throw error;
+        setAuthAlert(`E-mail de recuperação enviado para ${email}! Abra o link na sua caixa de entrada para definir uma nova senha.`, 'ok');
+      } catch (err) {
+        setAuthAlert(err.message || 'Não foi possível enviar o e-mail de recuperação.');
+      } finally {
+        forgotPasswordBtn.disabled = false;
+      }
+    });
+
+    recoveryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAuthAlert();
+      const pwd = document.getElementById('newPassword').value;
+      const confirmPwd = document.getElementById('confirmPassword').value;
+      if (pwd !== confirmPwd) {
+        setAuthAlert('As senhas não coincidem. Tente novamente.');
+        return;
+      }
+
+      recoverySubmitBtn.disabled = true;
+      try {
+        const { data, error } = await sb.auth.updateUser({ password: pwd });
+        if (error) throw error;
+        exitRecoveryMode();
+        if (window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        currentUser = data?.user || currentUser;
+        if (currentUser) {
+          authView.classList.add('hidden');
+          appView.classList.remove('hidden');
+          document.getElementById('userEmailLabel').textContent = currentUser.email;
+          loadJobs();
+        }
+        showToast('Senha atualizada com sucesso!');
+      } catch (err) {
+        setAuthAlert(err.message || 'Erro ao atualizar a senha.');
+      } finally {
+        recoverySubmitBtn.disabled = false;
+      }
+    });
+
+    authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearAuthAlert();
       const email = document.getElementById('authEmail').value.trim();
@@ -1186,14 +1282,20 @@
       }
     });
 
-    sb.auth.onAuthStateChange((_event, session) => {
+    sb.auth.onAuthStateChange((event, session) => {
       currentUser = session?.user || null;
+      if (event === 'PASSWORD_RECOVERY' || (isRecoveryMode && currentUser)) {
+        showRecoveryMode();
+        return;
+      }
       if (currentUser) {
+        exitRecoveryMode();
         authView.classList.add('hidden');
         appView.classList.remove('hidden');
         document.getElementById('userEmailLabel').textContent = currentUser.email;
         loadJobs();
       } else {
+        exitRecoveryMode();
         appView.classList.add('hidden');
         authView.classList.remove('hidden');
         jobs = [];
