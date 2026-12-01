@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerOS — CRM de Vagas & Inteligência de Carreira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192234;
+      --surface-hover: #1f2a40;
+      --border: #263248;
+      --border-strong: #354563;
+      --text: #eef2ff;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --violet: #a855f7;
+      --violet-soft: rgba(168, 85, 247, 0.14);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #141c2f 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Auth Screen */
+    .auth-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .auth-card h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .auth-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea { resize: vertical; min-height: 76px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      background: var(--rose-soft);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.25); }
+
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-full { width: 100%; padding: 10px 14px; }
+
+    .alert {
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-error { background: var(--rose-soft); border: 1px solid rgba(244, 63, 94, 0.4); color: #fecdd3; }
+    .alert-ok { background: var(--green-soft); border: 1px solid rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+
+    /* App Layout */
+    .hidden { display: none !important; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 23, 0.86);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .user-pill button {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .user-pill button:hover { border-color: var(--accent); color: var(--accent-hover); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* KPI + Filter Bar */
+    .subbar {
+      padding: 14px 20px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 104px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filters input { width: 220px; }
+    .filters select { width: 195px; }
+
+    /* Kanban Board */
+    .board-wrap {
+      padding: 12px 20px 28px;
+      overflow-x: auto;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(286px, 1fr));
+      gap: 12px;
+      align-items: start;
+      min-height: calc(100vh - 190px);
+    }
+
+    .column {
+      background: rgba(18, 24, 38, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 185px);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .column.drag-over {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .col-header {
+      padding: 12px 12px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+    }
+
+    .col-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .col-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .col-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .col-cards {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      min-height: 110px;
+    }
+
+    .empty-col {
+      font-size: 12px;
+      color: var(--text-dim);
+      text-align: center;
+      padding: 22px 10px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Job Card */
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: grab;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .card.dragging { opacity: 0.45; cursor: grabbing; }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-company {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-hover);
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    .card-title:hover { color: var(--accent-hover); }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+
+    .badge-salary {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-salary-warn {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+
+    .badge-salary-ni {
+      background: rgba(100, 116, 139, 0.15);
+      border-color: var(--border);
+      color: var(--text-dim);
+    }
+
+    .badge-gd {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: rgba(6, 182, 212, 0.3);
+      color: #67e8f9;
+    }
+
+    .badge-net {
+      background: var(--violet-soft);
+      border-color: rgba(168, 85, 247, 0.35);
+      color: #d8b4fe;
+    }
+
+    /* Inline Next Step */
+    .inline-step {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .inline-step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .inline-status {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .inline-status.show { opacity: 1; }
+
+    .inline-input {
+      width: 100%;
+      background: rgba(11, 15, 23, 0.65);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: var(--text);
+      font-family: inherit;
+      transition: 0.15s ease;
+    }
+
+    .inline-input::placeholder { color: var(--text-dim); }
+    .inline-input:hover { border-color: var(--border); }
+    .inline-input:focus {
+      background: var(--bg);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      outline: none;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(38, 50, 72, 0.7);
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .icon-link:hover { color: var(--text); background: var(--surface-hover); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h2 { font-size: 16px; font-weight: 700; }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(11, 15, 23, 0.45);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .section-box {
+      background: rgba(11, 15, 23, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-hover);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lock-banner {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .personas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .persona-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .persona-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .personas-grid { grid-template-columns: 1fr; }
+      .filters input, .filters select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- AUTH VIEW -->
+  <section id="authView" class="auth-shell">
+    <div class="auth-card">
+      <div class="brand-badge">CareerOS • Supabase CRM</div>
+      <h1>Inteligência de Carreira</h1>
+      <p>Acesse seu pipeline privado de vagas protegido por RLS no Supabase.</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active">Entrar</button>
+        <button type="button" id="tabSignup" class="auth-tab">Criar Conta</button>
+      </div>
+
+      <div id="authAlert" class="alert"></div>
+
+      <form id="authForm">
+        <div class="field">
+          <label for="authEmail">E-mail</label>
+          <input id="authEmail" type="email" placeholder="seu@email.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="authPassword">Senha</label>
+          <input id="authPassword" type="password" minlength="6" placeholder="Mínimo 6 caracteres" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-full">Entrar no CareerOS</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APP VIEW -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">
+          <div class="logo-mark">C</div>
+          <span>CareerOS</span>
+        </div>
+        <div class="user-pill">
+          <span id="userEmailLabel">—</span>
+          <button type="button" id="copyUidBtn" title="Copiar seu user_id do Supabase">Copiar user_id</button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="refreshBtn" class="btn btn-ghost btn-sm">Atualizar</button>
+        <button type="button" id="newJobBtn" class="btn btn-primary btn-sm">+ Nova Vaga</button>
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Sair</button>
+      </div>
+    </header>
+
+    <section class="subbar">
+      <div class="kpis" id="kpiBar"></div>
+      <div class="filters">
+        <input id="searchInput" type="text" placeholder="Buscar empresa, vaga ou próxima etapa..." />
+        <select id="eixoFilter">
+          <option value="">Todos os eixos</option>
+          <option value="Parcerias, Comunidade e Co-marketing">Parcerias, Comunidade e Co-marketing</option>
+          <option value="Produção Artística e/ou de Eventos">Produção Artística e/ou de Eventos</option>
+          <option value="Growth e Performance">Growth e Performance</option>
+        </select>
+        <select id="modeloFilter">
+          <option value="">Todos os modelos</option>
+          <option value="Remoto Brasil">Remoto Brasil</option>
+          <option value="Remoto Internacional">Remoto Internacional</option>
+          <option value="Híbrido RJ">Híbrido RJ</option>
+        </select>
+      </div>
+    </section>
+
+    <main class="board-wrap">
+      <div id="kanbanBoard" class="board"></div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="jobModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nova Vaga</h2>
+        <button type="button" id="closeModalBtn" class="btn btn-ghost btn-sm">Fechar</button>
+      </div>
+
+      <form id="jobForm" class="modal-body">
+        <input type="hidden" id="jobId" />
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fEmpresa">Empresa *</label>
+            <input id="fEmpresa" type="text" required />
+          </div>
+          <div class="field">
+            <label for="fTitulo">Título da Vaga *</label>
+            <input id="fTitulo" type="text" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="fEtapa">Etapa no Kanban</label>
+            <select id="fEtapa"></select>
+          </div>
+          <div class="field">
+            <label for="fEixo">Eixo / Trilha</label>
+            <select id="fEixo">
+              <option value="Parcerias, Comunidade e Co-marketing">Parcerias, Comunidade e Co-marketing</option>
+              <option value="Produção Artística e/ou de Eventos">Produção Artística e/ou de Eventos</option>
+              <option value="Growth e Performance">Growth e Performance</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fSenioridade">Senioridade</label>
+            <select id="fSenioridade">
+              <option value="Especialista">Especialista</option>
+              <option value="Coordenação">Coordenação</option>
+              <option value="Sênior">Sênior</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="fModelo">Modelo</label>
+            <select id="fModelo">
+              <option value="Remoto Brasil">Remoto Brasil</option>
+              <option value="Remoto Internacional">Remoto Internacional</option>
+              <option value="Híbrido RJ">Híbrido RJ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fLocalidade">Localidade</label>
+            <input id="fLocalidade" type="text" placeholder="Ex.: Remoto BR / Rio de Janeiro - RJ" />
+          </div>
+          <div class="field">
+            <label for="fRegime">Regime</label>
+            <select id="fRegime">
+              <option value="CLT">CLT</option>
+              <option value="PJ">PJ</option>
+              <option value="Não informado">Não informado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fPlataforma">Plataforma</label>
+            <input id="fPlataforma" type="text" placeholder="Gupy, Inhire, LinkedIn Jobs, Greenhouse..." />
+          </div>
+          <div class="field">
+            <label for="fUrl">URL da Vaga</label>
+            <input id="fUrl" type="url" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fProximaEtapa">Próxima Etapa</label>
+            <input id="fProximaEtapa" type="text" placeholder="Ex.: Enviar candidatura / Aguardar triagem / Entrevista técnica" />
+          </div>
+          <div class="field">
+            <label for="fMotivoDescarte">Motivo de Descarte (se aplicável)</label>
+            <input id="fMotivoDescarte" type="text" placeholder="Ex.: Abaixo do piso / Banco de Talentos / Sem retorno" />
+          </div>
+        </div>
+
+        <!-- GLASSDOOR SECTION -->
+        <div class="section-box">
+          <div class="section-title">
+            <span>Inteligência Salarial & Glassdoor</span>
+            <span style="font-size:11px;font-weight:500;color:var(--text-muted);text-transform:none;">Piso: R$ 8,5k PJ (tol. 6,8k) | R$ 11k CLT (tol. 8,8k)</span>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="fGdNota">Nota Glassdoor (★)</label>
+              <input id="fGdNota" type="number" step="0.1" min="1" max="5" placeholder="Ex.: 4.2" />
+            </div>
+            <div class="field">
+              <label for="fGdEntidade">Entidade Contratante Atual</label>
+              <input id="fGdEntidade" type="text" placeholder="Nome verificado no Glassdoor" />
+            </div>
+            <div class="field">
+              <label for="fGdSalStatus">Status Salário Glassdoor</label>
+              <select id="fGdSalStatus">
+                <option value="nao_informado">nao_informado</option>
+                <option value="confirmado">confirmado</option>
+                <option value="estimado">estimado</option>
+                <option value="acima_piso">acima_piso</option>
+                <option value="abaixo_piso">abaixo_piso</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="fGdSalFaixa">Faixa Salarial (Glassdoor)</label>
+              <input id="fGdSalFaixa" type="text" placeholder="Ex.: R$ 11.000 - R$ 14.500" />
+            </div>
+            <div class="field">
+              <label for="fGdSalMedio">Salário Médio (R$)</label>
+              <input id="fGdSalMedio" type="number" step="0.01" placeholder="Ex.: 12500" />
+            </div>
+            <div class="field">
+              <label for="fGdSalFonte">Fonte Salarial</label>
+              <input id="fGdSalFonte" type="text" placeholder="Glassdoor Brasil - Dados informados" />
+            </div>
+          </div>
+        </div>
+
+        <!-- PERSONAS SECTION -->
+        <div class="section-box">
+          <div class="section-title">
+            <span>Networking LinkedIn — 4 Personas</span>
+            <span id="networkingBadgeState" style="font-size:11px;font-weight:600;text-transform:none;"></span>
+          </div>
+          <div id="networkingLockBanner" class="lock-banner hidden">
+            Regra CareerOS: o networking no LinkedIn só começa após a candidatura ser concluída (etapa <strong>Inscrito</strong> ou posterior). Mova a vaga para <strong>Inscrito</strong> antes de iniciar abordagens.
+          </div>
+          <div id="personasContainer" class="personas-grid"></div>
+        </div>
+
+        <div class="field">
+          <label for="fNotas">Notas & Observações</label>
+          <textarea id="fNotas" placeholder="Resumo da vaga, fit com currículo-base, pontos de atenção..."></textarea>
+        </div>
+
+        <div style="font-size:11px;color:var(--text-dim);" id="modalTimestamp"></div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" id="discardJobBtn" class="btn btn-danger btn-sm hidden">Mover para Descartada</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button type="button" id="cancelModalBtn" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" form="jobForm" id="saveJobBtn" class="btn btn-primary">Salvar no Supabase</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO SUPABASE (Publishable Key — segura para frontend com RLS)
+    // =========================================================================
+    const SUPABASE_URL = 'https://exnbveuuwfmzzwzrxmfw.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_TN39__8pWx3H4N4mYBpC6A_FxZOyduL';
+
+    const STAGES = [
+      { key: 'Mapeada', color: '#64748b' },
+      { key: 'Inscrição', color: '#3b82f6' },
+      { key: 'Inscrito', color: '#06b6d4' },
+      { key: 'Abordagem / Networking', color: '#a855f7' },
+      { key: 'Entrevista / Processo', color: '#f59e0b' },
+      { key: 'Oferta / Finalista', color: '#10b981' },
+      { key: 'Descartada / Declinada', color: '#f43f5e' }
+    ];
+
+    const NETWORKING_ALLOWED_STAGES = new Set([
+      'Inscrito',
+      'Abordagem / Networking',
+      'Entrevista / Processo',
+      'Oferta / Finalista'
+    ]);
+
+    const DEFAULT_PERSONAS = [
+      { role: 'Hiring Manager', name: '', title: '', linkedin_url: '', status: 'Não contatado', notes: '' },
+      { role: 'Liderança de Negócios', name: '', title: '', linkedin_url: '', status: 'Não contatado', notes: '' },
+      { role: 'Par do Time', name: '', title: '', linkedin_url: '', status: 'Não contatado', notes: '' },
+      { role: 'Tech / Business Recruiter', name: '', title: '', linkedin_url: '', status: 'Não contatado', notes: '' }
+    ];
+
+    const PERSONA_STATUSES = [
+      'Não contatado',
+      'Convite enviado',
+      'Conectado',
+      'Follow-up enviado',
+      'Respondeu',
+      'Sem retorno'
+    ];
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    let currentUser = null;
+    let jobs = [];
+    let authMode = 'login';
+    let draggedJobId = null;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function formatNowSP() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(now);
+      const get = (t) => parts.find(p => p.type === t)?.value || '';
+      return `${get('day')}/${get('month')}/${get('year')} ${get('hour')}:${get('minute')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // Extrai apenas faixa numérica compacta para o badge do card
+    function formatCompactSalary(job) {
+      if (job.glassdoor_salario_status === 'nao_informado' && !job.glassdoor_salario_faixa && !job.glassdoor_salario_medio) {
+        return { text: 'GD: N/I', cls: 'badge-salary-ni' };
+      }
+
+      const raw = (job.glassdoor_salario_faixa || '').trim();
+      let numericLabel = '';
+
+      if (raw) {
+        // Limpa palavras extras, mantendo números, k, R$, separadores
+        const matches = raw.match(/[\d.,]+\s*[kKmM]?/g);
+        if (matches && matches.length >= 2) {
+          numericLabel = `${matches[0].trim()}–${matches[1].trim()}`;
+        } else if (matches && matches.length === 1) {
+          numericLabel = matches[0].trim();
+        } else {
+          numericLabel = raw;
+        }
+      } else if (job.glassdoor_salario_medio) {
+        const val = Number(job.glassdoor_salario_medio);
+        numericLabel = val >= 1000
+          ? `${(val / 1000).toFixed(1).replace('.0', '').replace('.', ',')}k`
+          : `${val}`;
+      }
+
+      if (!numericLabel) return { text: 'GD: N/I', cls: 'badge-salary-ni' };
+
+      const cls = job.glassdoor_salario_status === 'abaixo_piso'
+        ? 'badge-salary-warn'
+        : 'badge-salary';
+
+      return { text: `R$ ${numericLabel}`, cls };
+    }
+
+    function normalizePersonas(personas) {
+      const list = Array.isArray(personas) ? personas : [];
+      return DEFAULT_PERSONAS.map((def, idx) => {
+        const found = list.find(p => p && p.role === def.role) || list[idx] || {};
+        return {
+          role: def.role,
+          name: found.name || '',
+          title: found.title || '',
+          linkedin_url: found.linkedin_url || '',
+          status: found.status || 'Não contatado',
+          notes: found.notes || ''
+        };
+      });
+    }
+
+    function countContactedPersonas(personas) {
+      return normalizePersonas(personas).filter(p => p.status && p.status !== 'Não contatado').length;
+    }
+
+    // =========================================================================
+    // AUTH
+    // =========================================================================
+    const authView = document.getElementById('authView');
+    const appView = document.getElementById('appView');
+    const authAlert = document.getElementById('authAlert');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabSignup = document.getElementById('tabSignup');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+
+    function setAuthAlert(msg, type = 'error') {
+      authAlert.textContent = msg;
+      authAlert.className = `alert show ${type === 'ok' ? 'alert-ok' : 'alert-error'}`;
+    }
+
+    function clearAuthAlert() {
+      authAlert.className = 'alert';
+      authAlert.textContent = '';
+    }
+
+    tabLogin.addEventListener('click', () => {
+      authMode = 'login';
+      tabLogin.classList.add('active');
+      tabSignup.classList.remove('active');
+      authSubmitBtn.textContent = 'Entrar no CareerOS';
+      clearAuthAlert();
+    });
+
+    tabSignup.addEventListener('click', () => {
+      authMode = 'signup';
+      tabSignup.classList.add('active');
+      tabLogin.classList.remove('active');
+      authSubmitBtn.textContent = 'Criar conta no CareerOS';
+      clearAuthAlert();
+    });
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAuthAlert();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      authSubmitBtn.disabled = true;
+
+      try {
+        if (authMode === 'login') {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+        } else {
+          const { data, error } = await sb.auth.signUp({ email, password });
+          if (error) throw error;
+          if (!data.session) {
+            setAuthAlert('Conta criada! Verifique sua caixa de entrada (Gmail) para confirmar o e-mail e depois faça login.', 'ok');
+          }
+        }
+      } catch (err) {
+        setAuthAlert(err.message || 'Erro ao autenticar.');
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await sb.auth.signOut();
+    });
+
+    document.getElementById('copyUidBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      try {
+        await navigator.clipboard.writeText(currentUser.id);
+        showToast(`user_id copiado: ${currentUser.id}`);
+      } catch {
+        prompt('Copie seu user_id:', currentUser.id);
+      }
+    });
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      currentUser = session?.user || null;
+      if (currentUser) {
+        authView.classList.add('hidden');
+        appView.classList.remove('hidden');
+        document.getElementById('userEmailLabel').textContent = currentUser.email;
+        loadJobs();
+      } else {
+        appView.classList.add('hidden');
+        authView.classList.remove('hidden');
+        jobs = [];
+      }
+    });
+
+    // =========================================================================
+    // DATA LAYER (SUPABASE)
+    // =========================================================================
+    async function loadJobs() {
+      if (!currentUser) return;
+      const { data, error } = await sb
+        .from('vagas')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .order('updated_at', { ascending: false });
+
+      if (error) {
+        showToast('Erro ao carregar vagas: ' + error.message);
+        return;
+      }
+      jobs = data || [];
+      render();
+    }
+
+    async function updateJobFields(jobId, patch) {
+      const payload = {
+        ...patch,
+        updated_at: new Date().toISOString(),
+        verificada_em: formatNowSP()
+      };
+
+      const { data, error } = await sb
+        .from('vagas')
+        .update(payload)
+        .eq('id', jobId)
+        .eq('user_id', currentUser.id)
+        .select()
+        .single();
+
+      if (error) {
+        showToast('Erro ao atualizar: ' + error.message);
+        return null;
+      }
+
+      const idx = jobs.findIndex(j => j.id === jobId);
+      if (idx >= 0) jobs[idx] = data;
+      return data;
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function getFilteredJobs() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const eixo = document.getElementById('eixoFilter').value;
+      const modelo = document.getElementById('modeloFilter').value;
+
+      return jobs.filter(j => {
+        if (eixo && j.eixo !== eixo) return false;
+        if (modelo && j.modelo !== modelo) return false;
+        if (q) {
+          const hay = `${j.empresa} ${j.titulo} ${j.proxima_etapa || ''} ${j.plataforma || ''} ${j.localidade || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderKpis(filtered) {
+      const active = filtered.filter(j => j.etapa !== 'Descartada / Declinada');
+      const count = (stage) => filtered.filter(j => j.etapa === stage).length;
+
+      const items = [
+        { label: 'Ativas', val: active.length },
+        { label: 'Mapeadas', val: count('Mapeada') },
+        { label: 'Inscritas', val: count('Inscrito') },
+        { label: 'Networking', val: count('Abordagem / Networking') },
+        { label: 'Entrevistas', val: count('Entrevista / Processo') },
+        { label: 'Ofertas', val: count('Oferta / Finalista') }
+      ];
+
+      document.getElementById('kpiBar').innerHTML = items.map(i => `
+        <div class="kpi">
+          <span class="kpi-label">${i.label}</span>
+          <span class="kpi-val">${i.val}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderCard(job) {
+      const sal = formatCompactSalary(job);
+      const contacted = countContactedPersonas(job.personas);
+      const gdNote = job.glassdoor_nota ? `<span class="badge badge-gd">★ ${Number(job.glassdoor_nota).toFixed(1)}</span>` : '';
+      const netBadge = NETWORKING_ALLOWED_STAGES.has(job.etapa)
+        ? `<span class="badge badge-net">Net ${contacted}/4</span>`
+        : '';
+
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.draggable = true;
+      card.dataset.id = job.id;
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div style="min-width:0;">
+            <div class="card-company">${escapeHtml(job.empresa)}</div>
+            <div class="card-title" data-open-modal="${job.id}">${escapeHtml(job.titulo)}</div>
+          </div>
+        </div>
+
+        <div class="badges">
+          <span class="badge ${sal.cls}" title="Faixa salarial Glassdoor (edite no modal)">${escapeHtml(sal.text)}</span>
+          ${gdNote}
+          ${job.modelo ? `<span class="badge">${escapeHtml(job.modelo)}</span>` : ''}
+          ${netBadge}
+        </div>
+
+        <div class="inline-step">
+          <div class="inline-step-head">
+            <span>Próxima etapa</span>
+            <span class="inline-status" data-inline-status="${job.id}">Salvo</span>
+          </div>
+          <input
+            type="text"
+            class="inline-input"
+            data-inline-next="${job.id}"
+            value="${escapeHtml(job.proxima_etapa || '')}"
+            placeholder="Definir próxima etapa..."
+          />
+        </div>
+
+        <div class="card-footer">
+          <span title="Última atualização automática">Atualizado: ${escapeHtml(job.verificada_em || '—')}</span>
+          <div class="card-actions">
+            ${job.url_vaga ? `<a class="icon-link" href="${escapeHtml(job.url_vaga)}" target="_blank" rel="noopener noreferrer">Link ↗</a>` : ''}
+            <button type="button" class="icon-link" data-open-modal="${job.id}">Detalhes</button>
+          </div>
+        </div>
+      `;
+
+      // Drag events
+      card.addEventListener('dragstart', (e) => {
+        if (e.target.tagName === 'INPUT') {
+          e.preventDefault();
+          return;
+        }
+        draggedJobId = job.id;
+        card.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', job.id);
+      });
+
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+        draggedJobId = null;
+      });
+
+      // Open modal
+      card.querySelectorAll('[data-open-modal]').forEach(el => {
+        el.addEventListener('click', () => openModal(job.id));
+      });
+
+      // Inline proxima_etapa save
+      const input = card.querySelector(`[data-inline-next="${job.id}"]`);
+      const statusEl = card.querySelector(`[data-inline-status="${job.id}"]`);
+
+      async function saveInline() {
+        const newVal = input.value.trim();
+        if (newVal === (job.proxima_etapa || '').trim()) return;
+        statusEl.textContent = 'Salvando...';
+        statusEl.classList.add('show');
+        const updated = await updateJobFields(job.id, { proxima_etapa: newVal || null });
+        if (updated) {
+          job.proxima_etapa = updated.proxima_etapa;
+          job.verificada_em = updated.verificada_em;
+          const tsSpan = card.querySelector('.card-footer span');
+          if (tsSpan) tsSpan.textContent = `Atualizado: ${updated.verificada_em}`;
+          statusEl.textContent = 'Salvo ✓';
+          setTimeout(() => statusEl.classList.remove('show'), 1600);
+        } else {
+          statusEl.classList.remove('show');
+        }
+      }
+
+      input.addEventListener('blur', saveInline);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          input.blur();
+        }
+      });
+
+      return card;
+    }
+
+    function render() {
+      const filtered = getFilteredJobs();
+      renderKpis(filtered);
+
+      const board = document.getElementById('kanbanBoard');
+      board.innerHTML = '';
+
+      STAGES.forEach(stage => {
+        const colJobs = filtered.filter(j => j.etapa === stage.key);
+
+        const col = document.createElement('section');
+        col.className = 'column';
+        col.dataset.stage = stage.key;
+
+        col.innerHTML = `
+          <div class="col-header">
+            <div class="col-title-wrap">
+              <span class="col-dot" style="background:${stage.color}"></span>
+              <h2 class="col-title" title="${escapeHtml(stage.key)}">${escapeHtml(stage.key)}</h2>
+            </div>
+            <span class="col-count">${colJobs.length}</span>
+          </div>
+          <div class="col-cards"></div>
+        `;
+
+        const cardsWrap = col.querySelector('.col-cards');
+        if (colJobs.length === 0) {
+          cardsWrap.innerHTML = `<div class="empty-col">Nenhuma vaga</div>`;
+        } else {
+          colJobs.forEach(j => cardsWrap.appendChild(renderCard(j)));
+        }
+
+        col.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          col.classList.add('drag-over');
+        });
+
+        col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+
+        col.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          col.classList.remove('drag-over');
+          const id = e.dataTransfer.getData('text/plain') || draggedJobId;
+          if (!id) return;
+          const job = jobs.find(j => j.id === id);
+          if (!job || job.etapa === stage.key) return;
+
+          // Regra de processo: alertar se tentar pular direto para Networking sem estar Inscrito
+          if (stage.key === 'Abordagem / Networking' && (job.etapa === 'Mapeada' || job.etapa === 'Inscrição')) {
+            const ok = confirm('Regra CareerOS: o networking no LinkedIn só deve começar após a candidatura concluída (Inscrito). Deseja realmente mover para Abordagem / Networking?');
+            if (!ok) return;
+          }
+
+          const updated = await updateJobFields(id, { etapa: stage.key });
+          if (updated) {
+            render();
+            showToast(`"${updated.empresa}" movida para ${stage.key}`);
+          }
+        });
+
+        board.appendChild(col);
+      });
+    }
+
+    // =========================================================================
+    // MODAL (CREATE / EDIT)
+    // =========================================================================
+    const backdrop = document.getElementById('jobModalBackdrop');
+    const fEtapa = document.getElementById('fEtapa');
+    STAGES.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.key;
+      opt.textContent = s.key;
+      fEtapa.appendChild(opt);
+    });
+
+    function updateNetworkingLockUI(etapa) {
+      const allowed = NETWORKING_ALLOWED_STAGES.has(etapa);
+      const banner = document.getElementById('networkingLockBanner');
+      const state = document.getElementById('networkingBadgeState');
+      banner.classList.toggle('hidden', allowed);
+      state.textContent = allowed ? 'Liberado (pós-inscrição)' : 'Bloqueado até Inscrito';
+      state.style.color = allowed ? 'var(--green)' : 'var(--amber)';
+    }
+
+    fEtapa.addEventListener('change', () => updateNetworkingLockUI(fEtapa.value));
+
+    function renderPersonasEditor(personas) {
+      const normalized = normalizePersonas(personas);
+      const container = document.getElementById('personasContainer');
+      container.innerHTML = normalized.map((p, i) => `
+        <div class="persona-box" data-persona-idx="${i}">
+          <div class="persona-role">
+            <span>${escapeHtml(p.role)}</span>
+          </div>
+          <input type="text" data-p="name" placeholder="Nome completo" value="${escapeHtml(p.name)}" />
+          <input type="text" data-p="title" placeholder="Cargo no LinkedIn" value="${escapeHtml(p.title)}" />
+          <input type="url" data-p="linkedin_url" placeholder="https://linkedin.com/in/..." value="${escapeHtml(p.linkedin_url)}" />
+          <select data-p="status">
+            ${PERSONA_STATUSES.map(st => `<option value="${st}" ${p.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+          </select>
+          <textarea data-p="notes" rows="2" style="min-height:54px;" placeholder="[Follow-up pós-conexão] ...">${escapeHtml(p.notes)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function readPersonasFromEditor() {
+      return Array.from(document.querySelectorAll('#personasContainer .persona-box')).map((box, i) => ({
+        role: DEFAULT_PERSONAS[i].role,
+        name: box.querySelector('[data-p="name"]').value.trim(),
+        title: box.querySelector('[data-p="title"]').value.trim(),
+        linkedin_url: box.querySelector('[data-p="linkedin_url"]').value.trim(),
+        status: box.querySelector('[data-p="status"]').value,
+        notes: box.querySelector('[data-p="notes"]').value.trim()
+      }));
+    }
+
+    function openModal(jobId = null) {
+      const job = jobId ? jobs.find(j => j.id === jobId) : null;
+      document.getElementById('modalTitle').textContent = job ? `${job.empresa} — ${job.titulo}` : 'Nova Vaga';
+      document.getElementById('jobId').value = job?.id || '';
+      document.getElementById('fEmpresa').value = job?.empresa || '';
+      document.getElementById('fTitulo').value = job?.titulo || '';
+      document.getElementById('fEtapa').value = job?.etapa || 'Mapeada';
+      document.getElementById('fEixo').value = job?.eixo || 'Parcerias, Comunidade e Co-marketing';
+      document.getElementById('fSenioridade').value = job?.senioridade || 'Especialista';
+      document.getElementById('fModelo').value = job?.modelo || 'Remoto Brasil';
+      document.getElementById('fLocalidade').value = job?.localidade || '';
+      document.getElementById('fRegime').value = job?.regime_contratacao || 'CLT';
+      document.getElementById('fPlataforma').value = job?.plataforma || '';
+      document.getElementById('fUrl').value = job?.url_vaga || '';
+      document.getElementById('fProximaEtapa').value = job?.proxima_etapa || '';
+      document.getElementById('fMotivoDescarte').value = job?.motivo_descarte || '';
+
+      document.getElementById('fGdNota').value = job?.glassdoor_nota ?? '';
+      document.getElementById('fGdEntidade').value = job?.glassdoor_entidade || '';
+      document.getElementById('fGdSalStatus').value = job?.glassdoor_salario_status || 'nao_informado';
+      document.getElementById('fGdSalFaixa').value = job?.glassdoor_salario_faixa || '';
+      document.getElementById('fGdSalMedio').value = job?.glassdoor_salario_medio ?? '';
+      document.getElementById('fGdSalFonte').value = job?.glassdoor_salario_fonte || '';
+      document.getElementById('fNotas').value = job?.notas || '';
+
+      document.getElementById('modalTimestamp').textContent = job
+        ? `Última atualização verificada: ${job.verificada_em || '—'}`
+        : 'Carimbo de atualização será gerado automaticamente ao salvar.';
+
+      const discardBtn = document.getElementById('discardJobBtn');
+      discardBtn.classList.toggle('hidden', !job || job.etapa === 'Descartada / Declinada');
+
+      renderPersonasEditor(job?.personas || DEFAULT_PERSONAS);
+      updateNetworkingLockUI(document.getElementById('fEtapa').value);
+
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      backdrop.classList.add('hidden');
+    }
+
+    document.getElementById('newJobBtn').addEventListener('click', () => openModal(null));
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
+
+    document.getElementById('discardJobBtn').addEventListener('click', async () => {
+      const id = document.getElementById('jobId').value;
+      if (!id) return;
+      const motivo = document.getElementById('fMotivoDescarte').value.trim() || prompt('Motivo do descarte / declínio:') || 'Descartada manualmente';
+      const updated = await updateJobFields(id, {
+        etapa: 'Descartada / Declinada',
+        motivo_descarte: motivo
+      });
+      if (updated) {
+        closeModal();
+        render();
+        showToast('Vaga movida para Descartada / Declinada');
+      }
+    });
+
+    document.getElementById('jobForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const id = document.getElementById('jobId').value;
+      const gdNotaRaw = document.getElementById('fGdNota').value;
+      const gdSalMedioRaw = document.getElementById('fGdSalMedio').value;
+
+      const payload = {
+        user_id: currentUser.id,
+        empresa: document.getElementById('fEmpresa').value.trim(),
+        titulo: document.getElementById('fTitulo').value.trim(),
+        etapa: document.getElementById('fEtapa').value,
+        eixo: document.getElementById('fEixo').value,
+        senioridade: document.getElementById('fSenioridade').value,
+        modelo: document.getElementById('fModelo').value,
+        localidade: document.getElementById('fLocalidade').value.trim() || null,
+        regime_contratacao: document.getElementById('fRegime').value,
+        plataforma: document.getElementById('fPlataforma').value.trim() || null,
+        url_vaga: document.getElementById('fUrl').value.trim() || null,
+        proxima_etapa: document.getElementById('fProximaEtapa').value.trim() || null,
+        motivo_descarte: document.getElementById('fMotivoDescarte').value.trim() || null,
+        glassdoor_nota: gdNotaRaw !== '' ? Number(gdNotaRaw) : null,
+        glassdoor_entidade: document.getElementById('fGdEntidade').value.trim() || null,
+        glassdoor_salario_status: document.getElementById('fGdSalStatus').value,
+        glassdoor_salario_faixa: document.getElementById('fGdSalFaixa').value.trim() || null,
+        glassdoor_salario_medio: gdSalMedioRaw !== '' ? Number(gdSalMedioRaw) : null,
+        glassdoor_salario_fonte: document.getElementById('fGdSalFonte').value.trim() || null,
+        personas: readPersonasFromEditor(),
+        notas: document.getElementById('fNotas').value.trim() || null,
+        updated_at: new Date().toISOString(),
+        verificada_em: formatNowSP()
+      };
+
+      const saveBtn = document.getElementById('saveJobBtn');
+      saveBtn.disabled = true;
+
+      try {
+        if (id) {
+          const { data, error } = await sb
+            .from('vagas')
+            .update(payload)
+            .eq('id', id)
+            .eq('user_id', currentUser.id)
+            .select()
+            .single();
+          if (error) throw error;
+          const idx = jobs.findIndex(j => j.id === id);
+          if (idx >= 0) jobs[idx] = data;
+          showToast('Vaga atualizada no Supabase!');
+        } else {
+          const { data, error } = await sb
+            .from('vagas')
+            .insert(payload)
+            .select()
+            .single();
+          if (error) throw error;
+          jobs.unshift(data);
+          showToast('Vaga criada no Supabase!');
+        }
+        closeModal();
+        render();
+      } catch (err) {
+        showToast('Erro ao salvar: ' + (err.message || err));
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    // Filters & Refresh
+    document.getElementById('searchInput').addEventListener('input', render);
+    document.getElementById('eixoFilter').addEventListener('change', render);
+    document.getElementById('modeloFilter').addEventListener('change', render);
+    document.getElementById('refreshBtn').addEventListener('click', loadJobs);
+  </script>
+</body>
+</html>
