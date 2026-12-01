@@ -48,7 +48,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Auth Screen */
+    .hidden { display: none !important; }
+
+    /* Auth & Onboarding Shells */
     .auth-shell {
       min-height: 100vh;
       display: flex;
@@ -59,11 +61,21 @@
 
     .auth-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .onboarding-card {
+      width: 100%;
+      max-width: 760px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 30px;
       box-shadow: var(--shadow);
     }
 
@@ -82,16 +94,16 @@
       margin-bottom: 14px;
     }
 
-    .auth-card h1 {
+    .auth-card h1, .onboarding-card h1 {
       font-size: 22px;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .auth-card p {
+    .auth-card p, .onboarding-sub {
       font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .auth-tabs {
@@ -122,6 +134,179 @@
       color: var(--text);
     }
 
+    /* Stepper */
+    .ob-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .step-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-align: left;
+    }
+
+    .step-pill .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .step-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .step-pill.active .step-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .step-pill.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .step-pill.done .step-num {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    .ob-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .chip-toggle {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+      user-select: none;
+    }
+
+    .chip-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip-toggle.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .tag-item button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .tag-item button:hover { color: var(--rose); }
+
+    .inline-add {
+      display: flex;
+      gap: 8px;
+    }
+
+    .calc-hint {
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Form controls */
     .field {
       display: flex;
       flex-direction: column;
@@ -133,6 +318,12 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: -2px;
     }
 
     input[type="text"],
@@ -177,18 +368,17 @@
       white-space: nowrap;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
 
     .btn-ghost {
       background: var(--surface-2);
       border-color: var(--border);
       color: var(--text);
     }
-    .btn-ghost:hover {
+    .btn-ghost:hover:not(:disabled) {
       background: var(--surface-hover);
       border-color: var(--border-strong);
     }
@@ -198,7 +388,7 @@
       border-color: rgba(244, 63, 94, 0.35);
       color: #fda4af;
     }
-    .btn-danger:hover { background: rgba(244, 63, 94, 0.25); }
+    .btn-danger:hover:not(:disabled) { background: rgba(244, 63, 94, 0.25); }
 
     .btn-sm { padding: 6px 10px; font-size: 12px; }
     .btn-full { width: 100%; padding: 10px 14px; }
@@ -214,9 +404,7 @@
     .alert-error { background: var(--rose-soft); border: 1px solid rgba(244, 63, 94, 0.4); color: #fecdd3; }
     .alert-ok { background: var(--green-soft); border: 1px solid rgba(16, 185, 129, 0.4); color: #a7f3d0; }
 
-    /* App Layout */
-    .hidden { display: none !important; }
-
+    /* Topbar & App Layout */
     .topbar {
       position: sticky;
       top: 0;
@@ -236,6 +424,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      flex-wrap: wrap;
     }
 
     .logo {
@@ -674,6 +863,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .lock-banner {
@@ -732,8 +922,9 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 720px) {
-      .grid-2, .grid-3, .personas-grid { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .personas-grid, .stepper { grid-template-columns: 1fr; }
       .filters input, .filters select { width: 100%; }
+      .onboarding-card { padding: 20px; }
     }
   </style>
 </head>
@@ -741,9 +932,9 @@
   <!-- AUTH VIEW -->
   <section id="authView" class="auth-shell">
     <div class="auth-card">
-      <div class="brand-badge">CareerOS • Supabase CRM</div>
+      <div class="brand-badge">CareerOS • CRM de Carreira</div>
       <h1>Inteligência de Carreira</h1>
-      <p>Acesse seu pipeline privado de vagas protegido por RLS no Supabase.</p>
+      <p id="authSubtitle">Acesse seu pipeline privado de vagas protegido por RLS no Supabase.</p>
 
       <div id="authTabs" class="auth-tabs">
         <button type="button" id="tabLogin" class="auth-tab active">Entrar</button>
@@ -779,6 +970,173 @@
     </div>
   </section>
 
+  <!-- ONBOARDING / PROFILE VIEW -->
+  <section id="onboardingView" class="auth-shell hidden">
+    <div class="onboarding-card">
+      <div class="ob-header">
+        <div>
+          <div class="brand-badge" id="obBadge">Onboarding • Passo 1 de 4</div>
+          <h1 id="obHeading">Configure seu CareerOS</h1>
+          <p class="onboarding-sub" id="obSub">Preencha seus dados e critérios de carreira uma única vez para personalizar seu CRM e sua Fonte Única da Verdade.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="obBackToAppBtn" class="btn btn-ghost btn-sm hidden">← Voltar ao Kanban</button>
+          <button type="button" id="obExportMdBtn" class="btn btn-ghost btn-sm hidden" title="Baixar curriculo-base.md">Baixar .md</button>
+          <button type="button" id="obCopyContextBtn" class="btn btn-ghost btn-sm hidden" title="Copiar contexto pronto para IA">Copiar Contexto</button>
+          <button type="button" id="obLogoutBtn" class="btn btn-ghost btn-sm">Sair</button>
+        </div>
+      </div>
+
+      <div class="stepper" id="obStepper">
+        <button type="button" class="step-pill active" data-step="1"><span class="step-num">1</span><span>Dados & Formação</span></button>
+        <button type="button" class="step-pill" data-step="2"><span class="step-num">2</span><span>Experiência & D&I</span></button>
+        <button type="button" class="step-pill" data-step="3"><span class="step-num">3</span><span>Trilhas & Modelo</span></button>
+        <button type="button" class="step-pill" data-step="4"><span class="step-num">4</span><span>Pisos & Travas</span></button>
+      </div>
+
+      <div id="obAlert" class="alert"></div>
+
+      <form id="obForm">
+        <!-- STEP 1 -->
+        <div class="ob-step" data-step-panel="1">
+          <div class="field">
+            <label for="obNome">Nome completo *</label>
+            <input id="obNome" type="text" placeholder="Ex.: Maria Silva Santos" required />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="obLocalizacao">Localização (Cidade - UF)</label>
+              <input id="obLocalizacao" type="text" placeholder="Ex.: Rio de Janeiro - RJ" />
+            </div>
+            <div class="field">
+              <label for="obCep">CEP</label>
+              <input id="obCep" type="text" placeholder="Ex.: 20540-370" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="obFormacao">Formação acadêmica</label>
+            <textarea id="obFormacao" rows="2" placeholder="Ex.: Bacharelado em Administração | USP | Conclusão: 2021"></textarea>
+          </div>
+          <div class="field">
+            <label for="obIdiomas">Idiomas</label>
+            <input id="obIdiomas" type="text" placeholder="Ex.: Português – Nativo | Inglês – Fluente | Espanhol – Intermediário" />
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="ob-step hidden" data-step-panel="2">
+          <div class="field">
+            <label for="obExperiencia">Experiência resumida (Fonte Única da Verdade)</label>
+            <span class="field-hint">Cole seus cargos, empresas, períodos e principais responsabilidades reais. Este texto serve como referência verificada para candidaturas e IA.</span>
+            <textarea id="obExperiencia" rows="8" style="min-height:185px;" placeholder="Cargo | Empresa (Mês/Ano – Atual)&#10;• Principal responsabilidade ou projeto...&#10;• Ferramentas, parceiros ou clientes atendidos..."></textarea>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title">
+              <span>Autodeclaração D&I (Opcional)</span>
+              <span style="font-size:11px;font-weight:500;color:var(--text-muted);text-transform:none;">Usado apenas para agilizar formulários de vagas — deixe em branco se preferir</span>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="obDiPronomes">Pronomes</label>
+                <input id="obDiPronomes" type="text" placeholder="Ex.: Ele/Dele, Ela/Dela, Elu/Delu" />
+              </div>
+              <div class="field">
+                <label for="obDiGenero">Identidade de gênero</label>
+                <input id="obDiGenero" type="text" placeholder="Opcional" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="obDiRaca">Raça / Cor</label>
+                <input id="obDiRaca" type="text" placeholder="Opcional" />
+              </div>
+              <div class="field">
+                <label for="obDiOrientacao">Orientação sexual</label>
+                <input id="obDiOrientacao" type="text" placeholder="Opcional" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="ob-step hidden" data-step-panel="3">
+          <div class="field">
+            <label for="obEixoInput">Eixos / Trilhas-alvo *</label>
+            <span class="field-hint">Adicione de 1 a 5 trilhas de carreira que você busca (elas vão aparecer automaticamente nos filtros do seu Kanban).</span>
+            <div class="inline-add">
+              <input id="obEixoInput" type="text" placeholder="Ex.: Parcerias e Co-marketing, Produto, Growth..." />
+              <button type="button" id="obAddEixoBtn" class="btn btn-ghost">Adicionar</button>
+            </div>
+            <div class="tag-list" id="obEixosList"></div>
+          </div>
+
+          <div class="field">
+            <label>Senioridade-alvo</label>
+            <div class="chip-group" id="obSenioridadeChips"></div>
+          </div>
+
+          <div class="field">
+            <label>Modelos de trabalho aceitos</label>
+            <div class="chip-group" id="obModeloChips"></div>
+          </div>
+
+          <div class="field">
+            <label for="obLocalidadesAceitas">Detalhe de modelo e localidades aceitas</label>
+            <input id="obLocalidadesAceitas" type="text" placeholder="Ex.: 100% Remoto Brasil ou países anglófonos, ou Híbrido em SP" />
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="ob-step hidden" data-step-panel="4">
+          <div class="grid-3">
+            <div class="field">
+              <label for="obPisoPj">Piso salarial PJ (R$)</label>
+              <input id="obPisoPj" type="number" min="0" step="100" placeholder="Ex.: 8500" />
+            </div>
+            <div class="field">
+              <label for="obPisoClt">Piso salarial CLT (R$)</label>
+              <input id="obPisoClt" type="number" min="0" step="100" placeholder="Ex.: 11000" />
+            </div>
+            <div class="field">
+              <label for="obTolerancia">Tolerância abaixo do piso (%)</label>
+              <input id="obTolerancia" type="number" min="0" max="50" step="5" value="20" />
+            </div>
+          </div>
+
+          <div class="calc-hint" id="obCalcHint">Informe seus pisos para ver o mínimo tolerado calculado automaticamente.</div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="obGdMin">Nota mínima no Glassdoor (★)</label>
+              <input id="obGdMin" type="number" min="1" max="5" step="0.1" value="3.5" />
+            </div>
+            <div class="field">
+              <label>Trava de Banco de Talentos</label>
+              <label class="check-row" style="margin-bottom:0;">
+                <input id="obBloquearBanco" type="checkbox" checked />
+                <span>Descartar Banco de Talentos / captação contínua</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="obTravasExtras">Outras travas de descarte automático (opcional)</label>
+            <textarea id="obTravasExtras" rows="2" placeholder="Ex.: Descartar presenciais fora da minha cidade; considerar sempre a entidade contratante atual no Glassdoor."></textarea>
+          </div>
+        </div>
+
+        <div class="ob-footer">
+          <button type="button" id="obPrevBtn" class="btn btn-ghost">← Voltar</button>
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button type="button" id="obNextBtn" class="btn btn-primary">Próximo passo →</button>
+            <button type="submit" id="obSaveBtn" class="btn btn-primary hidden">Salvar e abrir CareerOS</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <!-- APP VIEW -->
   <div id="appView" class="hidden">
     <header class="topbar">
@@ -794,6 +1152,7 @@
       </div>
 
       <div class="topbar-actions">
+        <button type="button" id="openProfileBtn" class="btn btn-ghost btn-sm">Meu Perfil</button>
         <button type="button" id="refreshBtn" class="btn btn-ghost btn-sm">Atualizar</button>
         <button type="button" id="newJobBtn" class="btn btn-primary btn-sm">+ Nova Vaga</button>
         <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Sair</button>
@@ -806,15 +1165,9 @@
         <input id="searchInput" type="text" placeholder="Buscar empresa, vaga ou próxima etapa..." />
         <select id="eixoFilter">
           <option value="">Todos os eixos</option>
-          <option value="Parcerias, Comunidade e Co-marketing">Parcerias, Comunidade e Co-marketing</option>
-          <option value="Produção Artística e/ou de Eventos">Produção Artística e/ou de Eventos</option>
-          <option value="Growth e Performance">Growth e Performance</option>
         </select>
         <select id="modeloFilter">
           <option value="">Todos os modelos</option>
-          <option value="Remoto Brasil">Remoto Brasil</option>
-          <option value="Remoto Internacional">Remoto Internacional</option>
-          <option value="Híbrido RJ">Híbrido RJ</option>
         </select>
       </div>
     </section>
@@ -853,34 +1206,22 @@
           </div>
           <div class="field">
             <label for="fEixo">Eixo / Trilha</label>
-            <select id="fEixo">
-              <option value="Parcerias, Comunidade e Co-marketing">Parcerias, Comunidade e Co-marketing</option>
-              <option value="Produção Artística e/ou de Eventos">Produção Artística e/ou de Eventos</option>
-              <option value="Growth e Performance">Growth e Performance</option>
-            </select>
+            <select id="fEixo"></select>
           </div>
           <div class="field">
             <label for="fSenioridade">Senioridade</label>
-            <select id="fSenioridade">
-              <option value="Especialista">Especialista</option>
-              <option value="Coordenação">Coordenação</option>
-              <option value="Sênior">Sênior</option>
-            </select>
+            <select id="fSenioridade"></select>
           </div>
         </div>
 
         <div class="grid-3">
           <div class="field">
             <label for="fModelo">Modelo</label>
-            <select id="fModelo">
-              <option value="Remoto Brasil">Remoto Brasil</option>
-              <option value="Remoto Internacional">Remoto Internacional</option>
-              <option value="Híbrido RJ">Híbrido RJ</option>
-            </select>
+            <select id="fModelo"></select>
           </div>
           <div class="field">
             <label for="fLocalidade">Localidade</label>
-            <input id="fLocalidade" type="text" placeholder="Ex.: Remoto BR / Rio de Janeiro - RJ" />
+            <input id="fLocalidade" type="text" placeholder="Ex.: Remoto BR / São Paulo - SP" />
           </div>
           <div class="field">
             <label for="fRegime">Regime</label>
@@ -918,7 +1259,7 @@
         <div class="section-box">
           <div class="section-title">
             <span>Inteligência Salarial & Glassdoor</span>
-            <span style="font-size:11px;font-weight:500;color:var(--text-muted);text-transform:none;">Piso: R$ 8,5k PJ (tol. 6,8k) | R$ 11k CLT (tol. 8,8k)</span>
+            <span id="modalSalaryHint" style="font-size:11px;font-weight:500;color:var(--text-muted);text-transform:none;"></span>
           </div>
           <div class="grid-3">
             <div class="field">
@@ -970,7 +1311,7 @@
 
         <div class="field">
           <label for="fNotas">Notas & Observações</label>
-          <textarea id="fNotas" placeholder="Resumo da vaga, fit com currículo-base, pontos de atenção..."></textarea>
+          <textarea id="fNotas" placeholder="Resumo da vaga, fit com seu perfil, pontos de atenção..."></textarea>
         </div>
 
         <div style="font-size:11px;color:var(--text-dim);" id="modalTimestamp"></div>
@@ -1012,6 +1353,14 @@
       'Oferta / Finalista'
     ]);
 
+    const SENIORITY_OPTIONS = [
+      'Estágio', 'Júnior', 'Pleno', 'Sênior', 'Especialista', 'Coordenação', 'Gerência', 'Head / Diretoria'
+    ];
+
+    const MODEL_OPTIONS = [
+      'Remoto Brasil', 'Remoto Internacional', 'Híbrido', 'Presencial'
+    ];
+
     const DEFAULT_PERSONAS = [
       { role: 'Hiring Manager', name: '', title: '', linkedin_url: '', status: 'Não contatado', notes: '' },
       { role: 'Liderança de Negócios', name: '', title: '', linkedin_url: '', status: 'Não contatado', notes: '' },
@@ -1031,9 +1380,15 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     let currentUser = null;
+    let currentProfile = null;
     let jobs = [];
     let authMode = 'login';
     let draggedJobId = null;
+    let obStep = 1;
+    let obEditingExisting = false;
+    let obEixos = [];
+    let obSenioridades = new Set();
+    let obModelos = new Set();
 
     // =========================================================================
     // HELPERS
@@ -1062,15 +1417,19 @@
         .replace(/'/g, '&#39;');
     }
 
+    function formatBRL(val) {
+      if (val === null || val === undefined || val === '' || Number.isNaN(Number(val))) return null;
+      return Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    // Extrai apenas faixa numérica compacta para o badge do card
     function formatCompactSalary(job) {
       if (job.glassdoor_salario_status === 'nao_informado' && !job.glassdoor_salario_faixa && !job.glassdoor_salario_medio) {
         return { text: 'GD: N/I', cls: 'badge-salary-ni' };
@@ -1080,7 +1439,6 @@
       let numericLabel = '';
 
       if (raw) {
-        // Limpa palavras extras, mantendo números, k, R$, separadores
         const matches = raw.match(/[\d.,]+\s*[kKmM]?/g);
         if (matches && matches.length >= 2) {
           numericLabel = `${matches[0].trim()}–${matches[1].trim()}`;
@@ -1124,10 +1482,48 @@
       return normalizePersonas(personas).filter(p => p.status && p.status !== 'Não contatado').length;
     }
 
+    function buildCurriculoMarkdown(profile, email) {
+      const di = profile?.autodeclaracao_di || {};
+      const tol = Number(profile?.tolerancia_percentual ?? 20);
+      const minPj = profile?.piso_pj ? Math.round(Number(profile.piso_pj) * (1 - tol / 100)) : null;
+      const minClt = profile?.piso_clt ? Math.round(Number(profile.piso_clt) * (1 - tol / 100)) : null;
+
+      return [
+        `# Currículo Base — Fonte Única da Verdade (CareerOS)`,
+        ``,
+        `## 1. Dados Pessoais`,
+        `- **Nome completo:** ${profile?.nome_completo || 'Não informado'}`,
+        `- **E-mail:** ${email || 'Não informado'}`,
+        `- **Localização:** ${profile?.localizacao || 'Não informada'}${profile?.cep ? ` | CEP: ${profile.cep}` : ''}`,
+        `- **Idiomas:** ${profile?.idiomas || 'Não informados'}`,
+        ``,
+        `## 2. Formação Acadêmica`,
+        `${profile?.formacao_academica || 'Não informada'}`,
+        ``,
+        `## 3. Experiência Profissional`,
+        `${profile?.experiencia_resumida || 'Não informada'}`,
+        ``,
+        `## 4. Autodeclaração D&I (Opcional)`,
+        `- Pronomes: ${di.pronomes || 'Não informado'} | Gênero: ${di.genero || 'Não informado'} | Raça/Cor: ${di.raca || 'Não informado'} | Orientação: ${di.orientacao || 'Não informado'}`,
+        ``,
+        `## 5. Posicionamento, Pisos e Travas`,
+        `- **Eixos / Trilhas-alvo:** ${(profile?.eixos_alvo || []).join('; ') || 'Não informados'}`,
+        `- **Senioridade-alvo:** ${(profile?.senioridade_alvo || []).join(', ') || 'Não informada'}`,
+        `- **Modelos aceitos:** ${(profile?.modelos_aceitos || []).join(', ') || 'Não informados'}`,
+        `- **Localidades aceitas:** ${profile?.localidades_aceitas || 'Não informadas'}`,
+        `- **Piso PJ:** ${formatBRL(profile?.piso_pj) || 'N/I'}${minPj ? ` (mín. tolerado -${tol}%: ${formatBRL(minPj)})` : ''}`,
+        `- **Piso CLT:** ${formatBRL(profile?.piso_clt) || 'N/I'}${minClt ? ` (mín. tolerado -${tol}%: ${formatBRL(minClt)})` : ''}`,
+        `- **Nota mínima Glassdoor:** >= ${profile?.glassdoor_nota_minima ?? 3.5} estrelas`,
+        `- **Bloquear Banco de Talentos:** ${profile?.bloquear_banco_talentos !== false ? 'Sim (ZERO Banco de Talentos)' : 'Não'}`,
+        profile?.travas_extras ? `- **Travas adicionais:** ${profile.travas_extras}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
     // =========================================================================
     // AUTH
     // =========================================================================
     const authView = document.getElementById('authView');
+    const onboardingView = document.getElementById('onboardingView');
     const appView = document.getElementById('appView');
     const authAlert = document.getElementById('authAlert');
     const authTabs = document.getElementById('authTabs');
@@ -1136,6 +1532,7 @@
     const tabLogin = document.getElementById('tabLogin');
     const tabSignup = document.getElementById('tabSignup');
     const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authSubtitle = document.getElementById('authSubtitle');
     const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
     const recoverySubmitBtn = document.getElementById('recoverySubmitBtn');
     let isRecoveryMode = window.location.hash.includes('type=recovery');
@@ -1153,6 +1550,7 @@
     function showRecoveryMode() {
       isRecoveryMode = true;
       appView.classList.add('hidden');
+      onboardingView.classList.add('hidden');
       authView.classList.remove('hidden');
       authTabs.classList.add('hidden');
       authForm.classList.add('hidden');
@@ -1173,6 +1571,7 @@
       tabLogin.classList.add('active');
       tabSignup.classList.remove('active');
       authSubmitBtn.textContent = 'Entrar no CareerOS';
+      authSubtitle.textContent = 'Acesse seu pipeline privado de vagas protegido por RLS no Supabase.';
       forgotPasswordBtn.classList.remove('hidden');
       clearAuthAlert();
     });
@@ -1181,7 +1580,8 @@
       authMode = 'signup';
       tabSignup.classList.add('active');
       tabLogin.classList.remove('active');
-      authSubmitBtn.textContent = 'Criar conta no CareerOS';
+      authSubmitBtn.textContent = 'Criar conta gratuita';
+      authSubtitle.textContent = 'Crie sua conta e configure seu perfil de carreira em 4 passos rápidos.';
       forgotPasswordBtn.classList.add('hidden');
       clearAuthAlert();
     });
@@ -1229,12 +1629,7 @@
           window.history.replaceState({}, document.title, window.location.pathname);
         }
         currentUser = data?.user || currentUser;
-        if (currentUser) {
-          authView.classList.add('hidden');
-          appView.classList.remove('hidden');
-          document.getElementById('userEmailLabel').textContent = currentUser.email;
-          loadJobs();
-        }
+        if (currentUser) await bootstrapAuthenticatedUser();
         showToast('Senha atualizada com sucesso!');
       } catch (err) {
         setAuthAlert(err.message || 'Erro ao atualizar a senha.');
@@ -1255,10 +1650,17 @@
           const { error } = await sb.auth.signInWithPassword({ email, password });
           if (error) throw error;
         } else {
-          const { data, error } = await sb.auth.signUp({ email, password });
+          const redirectTo = window.location.protocol.startsWith('http')
+            ? `${window.location.origin}${window.location.pathname}`
+            : 'https://hugodaflon.github.io/careeros-crm/';
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: redirectTo }
+          });
           if (error) throw error;
           if (!data.session) {
-            setAuthAlert('Conta criada! Verifique sua caixa de entrada (Gmail) para confirmar o e-mail e depois faça login.', 'ok');
+            setAuthAlert('Conta criada! Verifique sua caixa de entrada para confirmar o e-mail e depois faça login para iniciar seu onboarding.', 'ok');
           }
         }
       } catch (err) {
@@ -1268,9 +1670,12 @@
       }
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
+    async function doLogout() {
       await sb.auth.signOut();
-    });
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', doLogout);
+    document.getElementById('obLogoutBtn').addEventListener('click', doLogout);
 
     document.getElementById('copyUidBtn').addEventListener('click', async () => {
       if (!currentUser) return;
@@ -1282,7 +1687,7 @@
       }
     });
 
-    sb.auth.onAuthStateChange((event, session) => {
+    sb.auth.onAuthStateChange(async (event, session) => {
       currentUser = session?.user || null;
       if (event === 'PASSWORD_RECOVERY' || (isRecoveryMode && currentUser)) {
         showRecoveryMode();
@@ -1290,20 +1695,398 @@
       }
       if (currentUser) {
         exitRecoveryMode();
-        authView.classList.add('hidden');
-        appView.classList.remove('hidden');
-        document.getElementById('userEmailLabel').textContent = currentUser.email;
-        loadJobs();
+        await bootstrapAuthenticatedUser();
       } else {
         exitRecoveryMode();
-        appView.classList.add('hidden');
-        authView.classList.remove('hidden');
+        currentProfile = null;
         jobs = [];
+        appView.classList.add('hidden');
+        onboardingView.classList.add('hidden');
+        authView.classList.remove('hidden');
       }
     });
 
     // =========================================================================
-    // DATA LAYER (SUPABASE)
+    // PROFILE & ONBOARDING WIZARD
+    // =========================================================================
+    const obAlert = document.getElementById('obAlert');
+
+    function setObAlert(msg, type = 'error') {
+      obAlert.textContent = msg;
+      obAlert.className = `alert show ${type === 'ok' ? 'alert-ok' : 'alert-error'}`;
+    }
+
+    function clearObAlert() {
+      obAlert.className = 'alert';
+      obAlert.textContent = '';
+    }
+
+    function initOnboardingChips() {
+      const senWrap = document.getElementById('obSenioridadeChips');
+      senWrap.innerHTML = SENIORITY_OPTIONS.map(s => `
+        <button type="button" class="chip-toggle ${obSenioridades.has(s) ? 'selected' : ''}" data-sen="${escapeHtml(s)}">${escapeHtml(s)}</button>
+      `).join('');
+      senWrap.querySelectorAll('[data-sen]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.sen;
+          if (obSenioridades.has(val)) obSenioridades.delete(val);
+          else obSenioridades.add(val);
+          btn.classList.toggle('selected', obSenioridades.has(val));
+        });
+      });
+
+      const modWrap = document.getElementById('obModeloChips');
+      modWrap.innerHTML = MODEL_OPTIONS.map(m => `
+        <button type="button" class="chip-toggle ${obModelos.has(m) ? 'selected' : ''}" data-mod="${escapeHtml(m)}">${escapeHtml(m)}</button>
+      `).join('');
+      modWrap.querySelectorAll('[data-mod]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.mod;
+          if (obModelos.has(val)) obModelos.delete(val);
+          else obModelos.add(val);
+          btn.classList.toggle('selected', obModelos.has(val));
+        });
+      });
+    }
+
+    function renderObEixos() {
+      const wrap = document.getElementById('obEixosList');
+      if (obEixos.length === 0) {
+        wrap.innerHTML = `<span class="field-hint">Nenhuma trilha adicionada ainda. Exemplos: "Produto & Estratégia", "Parcerias e Co-marketing", "Engenharia Front-end".</span>`;
+        return;
+      }
+      wrap.innerHTML = obEixos.map((eixo, idx) => `
+        <span class="tag-item">
+          <span>${escapeHtml(eixo)}</span>
+          <button type="button" data-remove-eixo="${idx}" title="Remover">×</button>
+        </span>
+      `).join('');
+      wrap.querySelectorAll('[data-remove-eixo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          obEixos.splice(Number(btn.dataset.removeEixo), 1);
+          renderObEixos();
+        });
+      });
+    }
+
+    function addEixoFromInput() {
+      const inp = document.getElementById('obEixoInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!obEixos.includes(val)) obEixos.push(val);
+      inp.value = '';
+      renderObEixos();
+    }
+
+    document.getElementById('obAddEixoBtn').addEventListener('click', addEixoFromInput);
+    document.getElementById('obEixoInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addEixoFromInput();
+      }
+    });
+
+    function updateSalaryCalcHint() {
+      const pj = Number(document.getElementById('obPisoPj').value || 0);
+      const clt = Number(document.getElementById('obPisoClt').value || 0);
+      const tol = Math.min(50, Math.max(0, Number(document.getElementById('obTolerancia').value || 0)));
+      const parts = [];
+      if (pj > 0) parts.push(`PJ mínimo tolerado (-${tol}%): ${formatBRL(Math.round(pj * (1 - tol / 100)))}`);
+      if (clt > 0) parts.push(`CLT mínimo tolerado (-${tol}%): ${formatBRL(Math.round(clt * (1 - tol / 100)))}`);
+      document.getElementById('obCalcHint').textContent = parts.length
+        ? parts.join('  •  ')
+        : 'Informe seus pisos PJ e/ou CLT acima para calcular o mínimo tolerado automaticamente.';
+    }
+
+    ['obPisoPj', 'obPisoClt', 'obTolerancia'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSalaryCalcHint);
+    });
+
+    function goToObStep(step) {
+      clearObAlert();
+      obStep = Math.min(4, Math.max(1, step));
+      document.getElementById('obBadge').textContent = obEditingExisting
+        ? `Meu Perfil • Etapa ${obStep} de 4`
+        : `Onboarding • Passo ${obStep} de 4`;
+
+      document.querySelectorAll('.ob-step').forEach(p => {
+        p.classList.toggle('hidden', Number(p.dataset.stepPanel) !== obStep);
+      });
+
+      document.querySelectorAll('#obStepper .step-pill').forEach(btn => {
+        const n = Number(btn.dataset.step);
+        btn.classList.toggle('active', n === obStep);
+        btn.classList.toggle('done', n < obStep);
+      });
+
+      document.getElementById('obPrevBtn').classList.toggle('hidden', obStep === 1);
+      document.getElementById('obNextBtn').classList.toggle('hidden', obStep === 4);
+      document.getElementById('obSaveBtn').classList.toggle('hidden', obStep !== 4);
+      document.getElementById('obSaveBtn').textContent = obEditingExisting
+        ? 'Salvar alterações no perfil'
+        : 'Concluir Onboarding e abrir CareerOS';
+    }
+
+    function validateObStep(step) {
+      if (step === 1) {
+        if (!document.getElementById('obNome').value.trim()) {
+          setObAlert('Informe seu nome completo para continuar.');
+          document.getElementById('obNome').focus();
+          return false;
+        }
+      }
+      if (step === 3) {
+        if (document.getElementById('obEixoInput').value.trim()) addEixoFromInput();
+        if (obEixos.length === 0) {
+          setObAlert('Adicione pelo menos 1 eixo ou trilha-alvo (clique em "Adicionar").');
+          document.getElementById('obEixoInput').focus();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    document.getElementById('obPrevBtn').addEventListener('click', () => goToObStep(obStep - 1));
+    document.getElementById('obNextBtn').addEventListener('click', () => {
+      if (!validateObStep(obStep)) return;
+      goToObStep(obStep + 1);
+    });
+
+    document.querySelectorAll('#obStepper .step-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.dataset.step);
+        if (target > obStep && !obEditingExisting && !validateObStep(obStep)) return;
+        goToObStep(target);
+      });
+    });
+
+    function openOnboarding(profile, isEditMode = false) {
+      obEditingExisting = isEditMode;
+      const p = profile || {};
+      const di = p.autodeclaracao_di || {};
+
+      document.getElementById('obHeading').textContent = isEditMode
+        ? 'Meu Perfil & Contexto (Fonte Única da Verdade)'
+        : 'Bem-vindo ao CareerOS! Vamos configurar seu perfil';
+      document.getElementById('obSub').textContent = isEditMode
+        ? 'Atualize seus dados, trilhas-alvo, pisos salariais ou exporte seu currículo-base.'
+        : 'Preencha seus dados e critérios em 4 passos rápidos para personalizar seu CRM.';
+
+      document.getElementById('obBackToAppBtn').classList.toggle('hidden', !isEditMode);
+      document.getElementById('obExportMdBtn').classList.toggle('hidden', !isEditMode);
+      document.getElementById('obCopyContextBtn').classList.toggle('hidden', !isEditMode);
+
+      document.getElementById('obNome').value = p.nome_completo || '';
+      document.getElementById('obLocalizacao').value = p.localizacao || '';
+      document.getElementById('obCep').value = p.cep || '';
+      document.getElementById('obFormacao').value = p.formacao_academica || '';
+      document.getElementById('obIdiomas').value = p.idiomas || '';
+      document.getElementById('obExperiencia').value = p.experiencia_resumida || '';
+      document.getElementById('obDiPronomes').value = di.pronomes || '';
+      document.getElementById('obDiGenero').value = di.genero || '';
+      document.getElementById('obDiRaca').value = di.raca || '';
+      document.getElementById('obDiOrientacao').value = di.orientacao || '';
+
+      obEixos = Array.isArray(p.eixos_alvo) ? [...p.eixos_alvo] : [];
+      obSenioridades = new Set(Array.isArray(p.senioridade_alvo) ? p.senioridade_alvo : []);
+      obModelos = new Set(Array.isArray(p.modelos_aceitos) ? p.modelos_aceitos : ['Remoto Brasil']);
+      document.getElementById('obLocalidadesAceitas').value = p.localidades_aceitas || '';
+
+      document.getElementById('obPisoPj').value = p.piso_pj ?? '';
+      document.getElementById('obPisoClt').value = p.piso_clt ?? '';
+      document.getElementById('obTolerancia').value = p.tolerancia_percentual ?? 20;
+      document.getElementById('obGdMin').value = p.glassdoor_nota_minima ?? 3.5;
+      document.getElementById('obBloquearBanco').checked = p.bloquear_banco_talentos !== false;
+      document.getElementById('obTravasExtras').value = p.travas_extras || '';
+
+      initOnboardingChips();
+      renderObEixos();
+      updateSalaryCalcHint();
+      goToObStep(1);
+
+      authView.classList.add('hidden');
+      appView.classList.add('hidden');
+      onboardingView.classList.remove('hidden');
+    }
+
+    document.getElementById('obBackToAppBtn').addEventListener('click', () => {
+      onboardingView.classList.add('hidden');
+      appView.classList.remove('hidden');
+    });
+
+    document.getElementById('openProfileBtn').addEventListener('click', () => {
+      openOnboarding(currentProfile, true);
+    });
+
+    document.getElementById('obExportMdBtn').addEventListener('click', () => {
+      const md = buildCurriculoMarkdown(currentProfile, currentUser?.email);
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'curriculo-base.md';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('curriculo-base.md baixado!');
+    });
+
+    document.getElementById('obCopyContextBtn').addEventListener('click', async () => {
+      const md = buildCurriculoMarkdown(currentProfile, currentUser?.email);
+      try {
+        await navigator.clipboard.writeText(md);
+        showToast('Contexto copiado para a área de transferência!');
+      } catch {
+        prompt('Copie seu contexto:', md);
+      }
+    });
+
+    document.getElementById('obForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      if (!validateObStep(1)) { goToObStep(1); return; }
+      if (!validateObStep(3)) { goToObStep(3); return; }
+
+      const pjRaw = document.getElementById('obPisoPj').value;
+      const cltRaw = document.getElementById('obPisoClt').value;
+      const tolRaw = document.getElementById('obTolerancia').value;
+      const gdRaw = document.getElementById('obGdMin').value;
+
+      const payload = {
+        user_id: currentUser.id,
+        nome_completo: document.getElementById('obNome').value.trim(),
+        localizacao: document.getElementById('obLocalizacao').value.trim() || null,
+        cep: document.getElementById('obCep').value.trim() || null,
+        formacao_academica: document.getElementById('obFormacao').value.trim() || null,
+        experiencia_resumida: document.getElementById('obExperiencia').value.trim() || null,
+        idiomas: document.getElementById('obIdiomas').value.trim() || null,
+        autodeclaracao_di: {
+          pronomes: document.getElementById('obDiPronomes').value.trim(),
+          genero: document.getElementById('obDiGenero').value.trim(),
+          raca: document.getElementById('obDiRaca').value.trim(),
+          orientacao: document.getElementById('obDiOrientacao').value.trim()
+        },
+        eixos_alvo: obEixos,
+        senioridade_alvo: Array.from(obSenioridades),
+        modelos_aceitos: Array.from(obModelos),
+        localidades_aceitas: document.getElementById('obLocalidadesAceitas').value.trim() || null,
+        piso_pj: pjRaw !== '' ? Number(pjRaw) : null,
+        piso_clt: cltRaw !== '' ? Number(cltRaw) : null,
+        tolerancia_percentual: tolRaw !== '' ? Number(tolRaw) : 20,
+        glassdoor_nota_minima: gdRaw !== '' ? Number(gdRaw) : 3.5,
+        bloquear_banco_talentos: document.getElementById('obBloquearBanco').checked,
+        travas_extras: document.getElementById('obTravasExtras').value.trim() || null,
+        onboarding_completo: true,
+        updated_at: new Date().toISOString()
+      };
+
+      const btn = document.getElementById('obSaveBtn');
+      btn.disabled = true;
+      try {
+        const { data, error } = await sb
+          .from('perfis')
+          .upsert(payload, { onConflict: 'user_id' })
+          .select()
+          .single();
+        if (error) throw error;
+        currentProfile = data;
+        applyProfileToUI();
+        onboardingView.classList.add('hidden');
+        appView.classList.remove('hidden');
+        await loadJobs();
+        showToast(obEditingExisting ? 'Perfil atualizado!' : 'Onboarding concluído! Bem-vindo ao CareerOS.');
+      } catch (err) {
+        setObAlert('Erro ao salvar perfil: ' + (err.message || err));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function bootstrapAuthenticatedUser() {
+      const { data, error } = await sb
+        .from('perfis')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+      if (error) {
+        showToast('Erro ao carregar perfil: ' + error.message);
+      }
+
+      currentProfile = data || null;
+
+      if (!currentProfile || !currentProfile.onboarding_completo) {
+        openOnboarding(currentProfile, false);
+        return;
+      }
+
+      applyProfileToUI();
+      authView.classList.add('hidden');
+      onboardingView.classList.add('hidden');
+      appView.classList.remove('hidden');
+      await loadJobs();
+    }
+
+    function applyProfileToUI() {
+      const displayLabel = currentProfile?.nome_completo
+        ? `${currentProfile.nome_completo.split(' ')[0]} (${currentUser.email})`
+        : currentUser.email;
+      document.getElementById('userEmailLabel').textContent = displayLabel;
+
+      const profileEixos = Array.isArray(currentProfile?.eixos_alvo) && currentProfile.eixos_alvo.length
+        ? currentProfile.eixos_alvo
+        : ['Geral'];
+      const jobEixos = jobs.map(j => j.eixo).filter(Boolean);
+      const allEixos = Array.from(new Set([...profileEixos, ...jobEixos]));
+
+      const eixoFilter = document.getElementById('eixoFilter');
+      const prevEixoFilter = eixoFilter.value;
+      eixoFilter.innerHTML = `<option value="">Todos os eixos</option>` +
+        allEixos.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('');
+      if (allEixos.includes(prevEixoFilter)) eixoFilter.value = prevEixoFilter;
+
+      const fEixo = document.getElementById('fEixo');
+      fEixo.innerHTML = allEixos.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('');
+
+      const profileModels = Array.isArray(currentProfile?.modelos_aceitos) && currentProfile.modelos_aceitos.length
+        ? currentProfile.modelos_aceitos
+        : MODEL_OPTIONS;
+      const jobModels = jobs.map(j => j.modelo).filter(Boolean);
+      const allModels = Array.from(new Set([...profileModels, ...MODEL_OPTIONS, ...jobModels]));
+
+      const modeloFilter = document.getElementById('modeloFilter');
+      const prevModeloFilter = modeloFilter.value;
+      modeloFilter.innerHTML = `<option value="">Todos os modelos</option>` +
+        allModels.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      if (allModels.includes(prevModeloFilter)) modeloFilter.value = prevModeloFilter;
+
+      const fModelo = document.getElementById('fModelo');
+      fModelo.innerHTML = allModels.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+
+      const profileSen = Array.isArray(currentProfile?.senioridade_alvo) && currentProfile.senioridade_alvo.length
+        ? currentProfile.senioridade_alvo
+        : SENIORITY_OPTIONS;
+      const allSen = Array.from(new Set([...profileSen, ...SENIORITY_OPTIONS]));
+      const fSen = document.getElementById('fSenioridade');
+      fSen.innerHTML = allSen.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+
+      const tol = Number(currentProfile?.tolerancia_percentual ?? 20);
+      const hints = [];
+      if (currentProfile?.piso_pj) {
+        const minPj = Math.round(Number(currentProfile.piso_pj) * (1 - tol / 100));
+        hints.push(`PJ ${formatBRL(currentProfile.piso_pj)} (tol. ${formatBRL(minPj)})`);
+      }
+      if (currentProfile?.piso_clt) {
+        const minClt = Math.round(Number(currentProfile.piso_clt) * (1 - tol / 100));
+        hints.push(`CLT ${formatBRL(currentProfile.piso_clt)} (tol. ${formatBRL(minClt)})`);
+      }
+      if (currentProfile?.glassdoor_nota_minima) {
+        hints.push(`GD >= ${Number(currentProfile.glassdoor_nota_minima).toFixed(1)}★`);
+      }
+      document.getElementById('modalSalaryHint').textContent = hints.length ? `Seu critério: ${hints.join(' | ')}` : '';
+    }
+
+    // =========================================================================
+    // DATA LAYER (SUPABASE — VAGAS)
     // =========================================================================
     async function loadJobs() {
       if (!currentUser) return;
@@ -1318,6 +2101,7 @@
         return;
       }
       jobs = data || [];
+      applyProfileToUI();
       render();
     }
 
@@ -1347,7 +2131,7 @@
     }
 
     // =========================================================================
-    // RENDERING
+    // RENDERING (KANBAN)
     // =========================================================================
     function getFilteredJobs() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -1437,7 +2221,6 @@
         </div>
       `;
 
-      // Drag events
       card.addEventListener('dragstart', (e) => {
         if (e.target.tagName === 'INPUT') {
           e.preventDefault();
@@ -1454,12 +2237,10 @@
         draggedJobId = null;
       });
 
-      // Open modal
       card.querySelectorAll('[data-open-modal]').forEach(el => {
         el.addEventListener('click', () => openModal(job.id));
       });
 
-      // Inline proxima_etapa save
       const input = card.querySelector(`[data-inline-next="${job.id}"]`);
       const statusEl = card.querySelector(`[data-inline-status="${job.id}"]`);
 
@@ -1539,7 +2320,6 @@
           const job = jobs.find(j => j.id === id);
           if (!job || job.etapa === stage.key) return;
 
-          // Regra de processo: alertar se tentar pular direto para Networking sem estar Inscrito
           if (stage.key === 'Abordagem / Networking' && (job.etapa === 'Mapeada' || job.etapa === 'Inscrição')) {
             const ok = confirm('Regra CareerOS: o networking no LinkedIn só deve começar após a candidatura concluída (Inscrito). Deseja realmente mover para Abordagem / Networking?');
             if (!ok) return;
@@ -1557,7 +2337,7 @@
     }
 
     // =========================================================================
-    // MODAL (CREATE / EDIT)
+    // MODAL (CREATE / EDIT JOB)
     // =========================================================================
     const backdrop = document.getElementById('jobModalBackdrop');
     const fEtapa = document.getElementById('fEtapa');
@@ -1609,6 +2389,18 @@
       }));
     }
 
+    function ensureSelectValue(selectEl, value) {
+      if (!value) return;
+      const exists = Array.from(selectEl.options).some(o => o.value === value);
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = value;
+        selectEl.appendChild(opt);
+      }
+      selectEl.value = value;
+    }
+
     function openModal(jobId = null) {
       const job = jobId ? jobs.find(j => j.id === jobId) : null;
       document.getElementById('modalTitle').textContent = job ? `${job.empresa} — ${job.titulo}` : 'Nova Vaga';
@@ -1616,9 +2408,15 @@
       document.getElementById('fEmpresa').value = job?.empresa || '';
       document.getElementById('fTitulo').value = job?.titulo || '';
       document.getElementById('fEtapa').value = job?.etapa || 'Mapeada';
-      document.getElementById('fEixo').value = job?.eixo || 'Parcerias, Comunidade e Co-marketing';
-      document.getElementById('fSenioridade').value = job?.senioridade || 'Especialista';
-      document.getElementById('fModelo').value = job?.modelo || 'Remoto Brasil';
+
+      const defaultEixo = (currentProfile?.eixos_alvo && currentProfile.eixos_alvo[0]) || 'Geral';
+      const defaultSen = (currentProfile?.senioridade_alvo && currentProfile.senioridade_alvo[0]) || 'Especialista';
+      const defaultMod = (currentProfile?.modelos_aceitos && currentProfile.modelos_aceitos[0]) || 'Remoto Brasil';
+
+      ensureSelectValue(document.getElementById('fEixo'), job?.eixo || defaultEixo);
+      ensureSelectValue(document.getElementById('fSenioridade'), job?.senioridade || defaultSen);
+      ensureSelectValue(document.getElementById('fModelo'), job?.modelo || defaultMod);
+
       document.getElementById('fLocalidade').value = job?.localidade || '';
       document.getElementById('fRegime').value = job?.regime_contratacao || 'CLT';
       document.getElementById('fPlataforma').value = job?.plataforma || '';
@@ -1732,6 +2530,7 @@
           showToast('Vaga criada no Supabase!');
         }
         closeModal();
+        applyProfileToUI();
         render();
       } catch (err) {
         showToast('Erro ao salvar: ' + (err.message || err));
@@ -1740,7 +2539,6 @@
       }
     });
 
-    // Filters & Refresh
     document.getElementById('searchInput').addEventListener('input', render);
     document.getElementById('eixoFilter').addEventListener('change', render);
     document.getElementById('modeloFilter').addEventListener('change', render);
